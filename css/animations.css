@@ -1,0 +1,73 @@
+/* =========================================================
+   Animation keyframes & scroll-reveal utility classes
+   ========================================================= */
+
+@keyframes pulse{
+  0%,100%{ transform:scale(1); opacity:1; }
+  50%{ transform:scale(1.6); opacity:.5; }
+}
+@keyframes spin{
+  from{ transform:rotate(0); }
+  to{ transform:rotate(360deg); }
+}
+@keyframes scrollLine{
+  0%{ transform:scaleY(0); transform-origin:top; }
+  50%{ transform:scaleY(1); transform-origin:top; }
+  51%{ transform-origin:bottom; }
+  100%{ transform:scaleY(0); transform-origin:bottom; }
+}
+@keyframes floatY{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-10px); }
+}
+
+/* generic scroll reveal */
+.reveal{
+  opacity:0;
+  transform:translateY(32px);
+  transition:opacity .9s var(--ease), transform .9s var(--ease);
+}
+.reveal.in{ opacity:1; transform:translateY(0); }
+
+.reveal-stagger > *{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity .7s var(--ease), transform .7s var(--ease);
+}
+.reveal-stagger.in > *{ opacity:1; transform:translateY(0); }
+.reveal-stagger.in > *:nth-child(1){ transition-delay:.05s; }
+.reveal-stagger.in > *:nth-child(2){ transition-delay:.14s; }
+.reveal-stagger.in > *:nth-child(3){ transition-delay:.23s; }
+.reveal-stagger.in > *:nth-child(4){ transition-delay:.32s; }
+.reveal-stagger.in > *:nth-child(5){ transition-delay:.41s; }
+.reveal-stagger.in > *:nth-child(6){ transition-delay:.5s; }
+.reveal-stagger.in > *:nth-child(n+7){ transition-delay:.58s; }
+
+/* hero title letter reveal, driven by JS adding .in */
+.hero-title.in .word span{ transform:translateY(0); transition:transform .9s var(--ease); }
+.hero-title .word:nth-child(1) span{ transition-delay:.05s; }
+.hero-title .word:nth-child(2) span{ transition-delay:.15s; }
+.hero-title .word:nth-child(3) span{ transition-delay:.25s; }
+.hero-title .word:nth-child(4) span{ transition-delay:.35s; }
+
+.float{ animation:floatY 5s ease-in-out infinite; }
+
+/* page transition fade */
+body.page-enter{ animation:pageIn .6s var(--ease); }
+@keyframes pageIn{
+  from{ opacity:0; transform:translateY(10px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+
+/* respect reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration:0.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:0.001ms !important;
+    scroll-behavior:auto !important;
+  }
+  .reveal, .reveal-stagger > *, .hero-title .word span{
+    opacity:1 !important; transform:none !important;
+  }
+}

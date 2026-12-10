@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurora Dandelion — Blow to Wish</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <canvas id="scene"></canvas>
+
+  <div class="vignette"></div>
+
+  <header class="hud">
+    <h1>✦ Aurora Dandelion ✦</h1>
+    <p class="sub">Make a wish and Blow</p>
+  </header>
+
+  <div class="meter-wrap" id="meterWrap">
+    <div class="mic-icon" id="micIcon">🎙️</div>
+    <div class="meter"><div class="meter-fill" id="meterFill"></div></div>
+  </div>
+
+  <div class="controls">
+    <button id="enableMic" class="btn btn-primary">Enable Microphone</button>
+    <button id="manualBlow" class="btn btn-ghost">No mic? Click to blow</button>
+    <button id="regrow" class="btn btn-ghost" style="display:none;">🔄 Grow a New Flower</button>
+  </div>
+
+  <p class="hint" id="hint">Tip: works best over HTTPS or on localhost. Your audio never leaves your device.</p>
+
+  <script src="script.js"></script>
+</body>
+</html>

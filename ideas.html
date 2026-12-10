@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Lab — Dasun Thathsara</title>
+<meta name="description" content="An archive of ideas by Dasun Thathsara — future experiments across data science, programming, technology, creative media and business.">
+<link rel="icon" href="assets/images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:ital@1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand">
+      <img src="assets/images/logo.png" alt="Dasun Thathsara logo">
+      <span class="brand-name">Dasun <span>Thathsara</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="ideas.html">Project Lab</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" data-theme-toggle aria-label="Toggle light and dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M19.07 4.93l-1.41 1.41M6.34 17.66l-1.41 1.41M19.07 19.07l-1.41-1.41M6.34 6.34L4.93 4.93"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="hamburger" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" aria-label="Mobile navigation">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="projects.html">Projects</a>
+  <a href="ideas.html">Project Lab</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow reveal">Project Lab</span>
+      <h1 class="reveal">An Archive of Ideas</h1>
+      <p class="reveal">Not every idea becomes a project. But every project starts with an idea.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="container">
+      <div class="ideas-toolbar reveal">
+        <div class="filter-bar" id="ideaFilterBar" style="margin:0;"></div>
+        <button class="btn primary small magnetic" id="addIdeaBtn">+ Add new idea</button>
+      </div>
+      <p style="font-size:.85rem;color:var(--text-dim);margin-top:-18px;margin-bottom:34px;">
+        Ideas marked <span class="badge">Example idea</span> are starter examples — edit, replace or delete them freely. Everything here is saved to your browser's local storage.
+      </p>
+
+      <div class="ideas-grid" id="ideasGrid"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Add / edit idea modal -->
+<div class="modal-overlay" id="ideaModalOverlay">
+  <div class="modal">
+    <h3 id="modalTitle" style="margin-bottom:20px;">Add a new idea</h3>
+    <form id="ideaForm">
+      <div class="form-row">
+        <label for="ideaTitle">Idea title</label>
+        <input type="text" id="ideaTitle" required>
+      </div>
+      <div class="form-row">
+        <label for="ideaCategory">Category</label>
+        <select id="ideaCategory">
+          <option>Data Science</option>
+          <option>Programming</option>
+          <option>Technology</option>
+          <option>Business</option>
+          <option>Creative</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="ideaDescription">Short description</label>
+        <textarea id="ideaDescription" required></textarea>
+      </div>
+      <div class="form-row">
+        <label for="ideaWhy">Why I want to explore it</label>
+        <textarea id="ideaWhy"></textarea>
+      </div>
+      <div class="form-row">
+        <label for="ideaTools">Potential tools</label>
+        <input type="text" id="ideaTools" placeholder="e.g. Python, Pandas">
+      </div>
+      <div class="form-row">
+        <label for="ideaPriority">Priority</label>
+        <select id="ideaPriority">
+          <option>Low</option>
+          <option>Medium</option>
+          <option>High</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="ideaStatus">Status</label>
+        <select id="ideaStatus">
+          <option value="planning">Planning</option>
+          <option value="exploring">Exploring</option>
+          <option value="in-progress">In Progress</option>
+          <option value="completed">Completed</option>
+        </select>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn ghost small" id="closeModalBtn">Cancel</button>
+        <button type="submit" class="btn primary small">Save idea</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand reveal">
+        <img src="assets/images/logo.png" alt="Dasun Thathsara logo">
+        <p>A personal space to document my journey, showcase my projects, and connect the different things I'm passionate about.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h5>Explore</h5>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="projects.html">Projects</a>
+          <a href="ideas.html">Project Lab</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h5>Connect</h5>
+          <a href="https://instagram.com/dazzzun" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://instagram.com/dazzzun" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://instagram.com/dazzzun" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://instagram.com/dazzzun" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:dazzzun@gmail.com">Email</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Dasun Thathsara. All rights reserved.<br>Dream big · Build more · Keep going.</span>
+      <button class="to-top" data-to-top aria-label="Back to top">↑</button>
+    </div>
+  </div>
+</footer>
+
+<script src="js/theme.js"></script>
+<script src="js/main.js"></script>
+<script src="js/ideas.js"></script>
+</body>
+</html>
